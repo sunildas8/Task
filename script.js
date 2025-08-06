@@ -1,29 +1,3 @@
-// Mobile menu toggle
-const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-const navMenu = document.getElementById('navMenu');
-
-mobileMenuBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    navMenu.classList.toggle('active');
-    mobileMenuBtn.innerHTML = navMenu.classList.contains('active') ? '✕' : '☰';
-});
-
-// Close mobile menu when clicking outside or on menu items
-document.addEventListener('click', (e) => {
-    if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
-        navMenu.classList.remove('active');
-        mobileMenuBtn.innerHTML = '☰';
-    }
-});
-
-// Close mobile menu when clicking on menu items
-navMenu.addEventListener('click', (e) => {
-    if (e.target.tagName === 'A') {
-        navMenu.classList.remove('active');
-        mobileMenuBtn.innerHTML = '☰';
-    }
-});
-
 // Product thumbnail switching
 const thumbnails = document.querySelectorAll('.thumbnail');
 const mainImage = document.getElementById('mainProductImage');
@@ -74,11 +48,3 @@ window.addEventListener('scroll', () => {
 
 // Prevent horizontal scroll
 document.body.style.overflowX = 'hidden';
-
-// Handle window resize
-window.addEventListener('resize', () => {
-    if (window.innerWidth > 768 && navMenu.classList.contains('active')) {
-        navMenu.classList.remove('active');
-        mobileMenuBtn.innerHTML = '☰';
-    }
-});
